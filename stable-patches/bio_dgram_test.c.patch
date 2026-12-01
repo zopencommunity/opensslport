@@ -1,5 +1,7 @@
---- openssl-4.0.0/test/bio_dgram_test.c
-+++ openssl-4.0.0/test/bio_dgram_test.c
+diff --git a/test/bio_dgram_test.c b/test/bio_dgram_test.c
+index 5dd0e6c..d6bdc2e 100644
+--- a/test/bio_dgram_test.c
++++ b/test/bio_dgram_test.c
 @@ -8,6 +8,7 @@
   */
  
@@ -8,7 +10,16 @@
  #include <openssl/bio.h>
  #include <openssl/rand.h>
  #include "testutil.h"
-@@ -171,6 +172,10 @@
+@@ -23,7 +24,7 @@ static int test_bio_dgram_recv_timeout(void)
+     BIO *bio = NULL;
+     BIO_ADDR *addr = NULL;
+     struct in_addr ina;
+-    struct timeval timeout = { 0, 100000 };
++    struct timeval timeout = { .tv_sec = 0, .tv_usec = 100000 };
+     union BIO_sock_info_u info;
+     char buf;
+ 
+@@ -219,6 +220,10 @@ static int test_bio_dgram_impl(int af, int use_local)
          goto err;
  
      fd1 = BIO_socket(af, SOCK_DGRAM, IPPROTO_UDP, 0);
