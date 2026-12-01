@@ -1,4 +1,4 @@
-# bump: openssl-3-version /OPENSSL_VERSION="(.*)"/ https://www.openssl.org/source/|re:/openssl-([\d.]+).tar.gz/$1/|semver:*
+# bump: openssl-version /OPENSSL_VERSION="(.*)"/ https://www.openssl.org/source/|re:/openssl-([\d.]+).tar.gz/$1/|semver:*
 OPENSSL_VERSION="4.1.0"
 
 
