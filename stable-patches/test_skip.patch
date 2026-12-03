@@ -66,3 +66,46 @@ index 72bb60f..c5f099f 100644
  plan tests => 1;
  
  ok(run(test(["tls13secretstest"])), "running tls13secretstest");
+
+diff --git a/test/recipes/20-test_dgst.t b/test/recipes/20-test_dgst.t
+index 9c1a2b8..976ea0c 100644
+--- a/test/recipes/20-test_dgst.t
++++ b/test/recipes/20-test_dgst.t
+@@ -157,7 +157,7 @@ subtest "Ed448 signature generation and verification with `dgst` CLI" => sub {
+ };
+ 
+ subtest "dgst one-shot: no buffer fallback when mmap path fails (Unix)" => sub {
+-    if ($^O eq 'MSWin32' || disabled("ecx")) {
++    if ($^O eq 'MSWin32' || config('target') =~ m|^OS390| || disabled("ecx")) {
+         plan tests => 1;
+         ok(1, "Skipped (Unix/mmap or EdDSA not available)");
+         return;
+
+diff --git a/test/recipes/20-test_pkeyutl.t b/test/recipes/20-test_pkeyutl.t
+index 037f825..6d35c93 100644
+--- a/test/recipes/20-test_pkeyutl.t
++++ b/test/recipes/20-test_pkeyutl.t
+@@ -282,7 +282,7 @@ SKIP: {
+     };
+ 
+     subtest "pkeyutl -rawin oneshot: no buffer fallback when mmap path fails (Unix)" => sub {
+-        if ($^O eq 'MSWin32') {
++        if ($^O eq 'MSWin32' || config('target') =~ m|^OS390|) {
+             plan tests => 1;
+             ok(1, "Skipped (Unix/mmap only)");
+             return;
+
+diff --git a/test/recipes/94-test_cmake_config.t b/test/recipes/94-test_cmake_config.t
+index e1dcae3..761d31d 100644
+--- a/test/recipes/94-test_cmake_config.t
++++ b/test/recipes/94-test_cmake_config.t
+@@ -18,6 +18,9 @@ use OpenSSL::Test qw/:DEFAULT bldtop_dir bldtop_file data_dir result_dir/;
+ 
+ setup("test_cmake_config");
+ 
++plan skip_all => "Test is disabled on OS390"
++    if config('target') =~ m|^OS390|;
++
+ plan skip_all => "cmake is not available"
+     unless IPC::Cmd::can_run("cmake");
+ 
