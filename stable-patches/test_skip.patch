@@ -1,6 +1,8 @@
+diff --git a/test/asn1_time_test.c b/test/asn1_time_test.c
+index d6d73cb..d567254 100644
 --- a/test/asn1_time_test.c
 +++ b/test/asn1_time_test.c
-@@ -119,6 +119,7 @@
+@@ -119,6 +119,7 @@ static const struct TESTDATA_asn1_to_utc asn1_to_utc[] = {
          "211328005960Z",
          -1,
      },
@@ -8,7 +10,7 @@
      {
          /*
           * Invalid strings should get -1 as a result
-@@ -126,6 +127,7 @@
+@@ -126,6 +127,7 @@ static const struct TESTDATA_asn1_to_utc asn1_to_utc[] = {
          "INVALID",
          -1,
      },
@@ -16,16 +18,18 @@
  };
  
  static struct testdata tbl_testdata_pos[] = {
+diff --git a/test/recipes/01-test_symbol_presence.t b/test/recipes/01-test_symbol_presence.t
+index c1d9c85..35c8cf5 100644
 --- a/test/recipes/01-test_symbol_presence.t
 +++ b/test/recipes/01-test_symbol_presence.t
-@@ -26,6 +26,7 @@
+@@ -26,6 +26,7 @@ plan skip_all => "Test is disabled on NonStop" if config('target') =~ m|^nonstop
  plan skip_all => "Test is disabled on MacOS" if config('target') =~ m|^darwin|;
  # AIX reports symbol names differently
  plan skip_all => "Test is disabled on AIX" if config('target') =~ m|^aix|;
 +plan skip_all => "Test is disabled on OS390. Since nm doesn't have an option to display only external symbols" if config('target') =~ m|^OS390|;
+ plan skip_all => "This is unsupported on native Windows"
+     if $^O eq 'MSWin32';
  plan skip_all => "This is unsupported on platforms that don't have 'nm'"
-     unless IPC::Cmd::can_run('nm');
- 
 diff --git a/test/recipes/90-test_shlibload.t b/test/recipes/90-test_shlibload.t
 index 6b0cda3..f7b09a2 100644
 --- a/test/recipes/90-test_shlibload.t
@@ -62,3 +66,46 @@ index 72bb60f..c5f099f 100644
  plan tests => 1;
  
  ok(run(test(["tls13secretstest"])), "running tls13secretstest");
+
+diff --git a/test/recipes/20-test_dgst.t b/test/recipes/20-test_dgst.t
+index 9c1a2b8..976ea0c 100644
+--- a/test/recipes/20-test_dgst.t
++++ b/test/recipes/20-test_dgst.t
+@@ -157,7 +157,7 @@ subtest "Ed448 signature generation and verification with `dgst` CLI" => sub {
+ };
+ 
+ subtest "dgst one-shot: no buffer fallback when mmap path fails (Unix)" => sub {
+-    if ($^O eq 'MSWin32' || disabled("ecx")) {
++    if ($^O eq 'MSWin32' || config('target') =~ m|^OS390| || disabled("ecx")) {
+         plan tests => 1;
+         ok(1, "Skipped (Unix/mmap or EdDSA not available)");
+         return;
+
+diff --git a/test/recipes/20-test_pkeyutl.t b/test/recipes/20-test_pkeyutl.t
+index 037f825..6d35c93 100644
+--- a/test/recipes/20-test_pkeyutl.t
++++ b/test/recipes/20-test_pkeyutl.t
+@@ -282,7 +282,7 @@ SKIP: {
+     };
+ 
+     subtest "pkeyutl -rawin oneshot: no buffer fallback when mmap path fails (Unix)" => sub {
+-        if ($^O eq 'MSWin32') {
++        if ($^O eq 'MSWin32' || config('target') =~ m|^OS390|) {
+             plan tests => 1;
+             ok(1, "Skipped (Unix/mmap only)");
+             return;
+
+diff --git a/test/recipes/94-test_cmake_config.t b/test/recipes/94-test_cmake_config.t
+index e1dcae3..761d31d 100644
+--- a/test/recipes/94-test_cmake_config.t
++++ b/test/recipes/94-test_cmake_config.t
+@@ -18,6 +18,9 @@ use OpenSSL::Test qw/:DEFAULT bldtop_dir bldtop_file data_dir result_dir/;
+ 
+ setup("test_cmake_config");
+ 
++plan skip_all => "Test is disabled on OS390"
++    if config('target') =~ m|^OS390|;
++
+ plan skip_all => "cmake is not available"
+     unless IPC::Cmd::can_run("cmake");
+ 

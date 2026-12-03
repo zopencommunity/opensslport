@@ -1,11 +1,11 @@
 diff --git a/Configurations/unix-Makefile.tmpl b/Configurations/unix-Makefile.tmpl
-index eff66e5..0e5e070 100644
+index f8a5b16..60c1516 100644
 --- a/Configurations/unix-Makefile.tmpl
 +++ b/Configurations/unix-Makefile.tmpl
-@@ -934,6 +934,15 @@ install_runtime_libs: build_libs
- 		chmod 755 "$(DESTDIR)$(libdir)/$$fn.new"; \
- 		mv -f "$(DESTDIR)$(libdir)/$$fn.new" \
- 		      "$(DESTDIR)$(libdir)/$$fn"; \
+@@ -1057,6 +1057,15 @@ install_runtime_libs: build_libs
+ 			mv -f "$(DESTDIR)$(libdir)/$$fn.new" \
+ 			      "$(DESTDIR)$(libdir)/$$fn"; \
+ 		fi; \
 +		sd=`echo "$$s" | sed 's/\.so$$/.x/'`; \
 +		if [ "$$sd" != "$$s" ] && [ -f "$$sd" ]; then \
 +			sdfn=`basename "$$sd"`; \
@@ -18,7 +18,7 @@ index eff66e5..0e5e070 100644
  		: {- output_on() if windowsdll(); "" -}; \
  	done
  
-@@ -990,6 +999,17 @@ uninstall_runtime_libs:
+@@ -1123,6 +1132,17 @@ uninstall_runtime_libs:
  		$(RM) "$(DESTDIR)$(bindir)/$$fn"; \
  	done
  	@ : {- output_on() unless windowsdll(); "" -}

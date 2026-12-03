@@ -1,0 +1,15 @@
+diff --git a/crypto/bio/bss_dgram.c b/crypto/bio/bss_dgram.c
+index 0ef973c..5aaf873 100644
+--- a/crypto/bio/bss_dgram.c
++++ b/crypto/bio/bss_dgram.c
+@@ -890,6 +890,10 @@ static long dgram_ctrl(BIO *b, int cmd, long num, void *ptr)
+         d_errno = (data->_errno == WSAETIMEDOUT);
+ #else
+         d_errno = (data->_errno == EAGAIN);
++# if defined(EWOULDBLOCK) && EWOULDBLOCK != EAGAIN
++        if (!d_errno)
++            d_errno = (data->_errno == EWOULDBLOCK);
++# endif
+ #endif
+         if (d_errno) {
+             ret = 1;
